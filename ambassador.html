@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ambassador Program — Halcyon</title>
+<meta name="description" content="The Halcyon Ambassador Program is coming soon. Applications open shortly." />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Lora:ital,wght@0,300;0,400;0,500;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #2f5fe0;
+    --blue-deep: #1e47bf;
+    --cream: #f7f2e8;
+    --white: #ffffff;
+    --ink: #14203f;
+    --muted: #6b7290;
+    --line: rgba(20,32,63,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  a { color: inherit; }
+  .display {
+    font-family: 'Crimson Text', Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  .label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  /* ---------- NAV ---------- */
+  nav {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 3rem;
+  }
+  nav .brand {
+    font-family: 'Crimson Text', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+  nav .brand sup {
+    font-size: 0.7rem;
+    font-weight: 600;
+    margin-left: 0.15rem;
+  }
+  nav .nav-link {
+    text-decoration: none;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    transition: color 0.2s ease;
+  }
+  nav .nav-link:hover { color: var(--white); }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(135deg, #163e9e 0%, #2f5fe0 55%, #3f6ff0 100%);
+    color: var(--white);
+    padding: 0 3rem 5rem;
+    overflow: hidden;
+  }
+  .hero-bg-lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 3rem;
+  }
+  .eyebrow {
+    align-self: flex-start;
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--white);
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 999px;
+    padding: 0.45rem 1rem;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.7s ease-out 0.1s forwards;
+  }
+  .hero h1 {
+    font-size: clamp(2.75rem, 6.5vw, 5.5rem);
+    line-height: 1.05;
+    max-width: 900px;
+    margin-bottom: 1.75rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease-out 0.3s forwards;
+  }
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 400;
+    color: rgba(255,255,255,0.8);
+  }
+  .hero-sub {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 1.1875rem;
+    font-weight: 300;
+    max-width: 560px;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.65;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease-out 0.5s forwards;
+  }
+  .cta-row {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s ease-out 0.65s forwards;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    gap: 0.6rem;
+    padding: 1rem 2.25rem;
+    text-decoration: none;
+    font-family: 'Crimson Text', serif;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+  .btn-primary {
+    background: var(--white);
+    color: var(--blue-deep);
+    border-color: var(--white);
+  }
+  .btn-primary:hover {
+    background: transparent;
+    color: var(--white);
+    border-color: var(--white);
+  }
+  .text-link {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: rgba(255,255,255,0.7);
+    transition: color 0.2s ease;
+  }
+  .text-link:hover { color: var(--white); }
+  .hero-meta {
+    display: flex;
+    align-items: center;
+    max-width: 900px;
+    margin-top: 4rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid rgba(255,255,255,0.18);
+    opacity: 0;
+    animation: fadeUp 0.8s ease-out 0.85s forwards;
+  }
+  .hero-meta .label { color: rgba(255,255,255,0.55); }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    position: relative;
+    z-index: 2;
+    background: var(--cream);
+    padding: 2rem 3rem;
+  }
+  .footer-row { display: flex; justify-content: space-between; align-items: center; }
+  footer .label { color: var(--muted); }
+  .disclaimer { margin-top: 0.75rem; font-size: 0.6875rem; color: var(--muted); opacity: 0.75; }
+
+  /* ---------- ANIMATIONS ---------- */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 768px) {
+    nav, .hero, footer { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .footer-row { flex-wrap: wrap; gap: 1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .eyebrow, .hero h1, .hero-sub, .cta-row, .hero-meta {
+      animation: none; opacity: 1; transform: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <svg class="hero-bg-lines" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+    <path d="M -100 700 Q 300 500 700 620 T 1700 500" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+    <path d="M -100 760 Q 300 560 700 680 T 1700 560" stroke="rgba(255,255,255,0.09)" stroke-width="1.5"/>
+    <path d="M 1000 -100 Q 1300 250 1150 500 T 1250 950" stroke="rgba(255,255,255,0.15)" stroke-width="1.2"/>
+    <path d="M 1080 -100 Q 1380 250 1230 500 T 1330 950" stroke="rgba(255,255,255,0.09)" stroke-width="1.2"/>
+  </svg>
+
+  <nav>
+    <a href="/" class="brand">halcyon<sup>®</sup></a>
+    <a href="mailto:hello@byhalcyon.com" class="nav-link">Get in Touch</a>
+  </nav>
+
+  <main class="hero-content">
+    <span class="eyebrow">Coming Soon</span>
+    <h1 class="display">The Halcyon <em>Ambassador</em> Program.</h1>
+    <p class="hero-sub">
+      We're looking for people who bring others together to help introduce Halcyon to their communities. Applications open soon.
+    </p>
+
+    <!-- AMBASSADOR APPLICATION: the application form goes here once it's ready. -->
+
+    <div class="cta-row">
+      <a href="mailto:hello@byhalcyon.com?subject=Halcyon%20Ambassador%20Program" class="btn btn-primary">Get in Touch</a>
+      <a href="/" class="text-link">Back to Home</a>
+    </div>
+
+    <div class="hero-meta">
+      <span class="label">Proven in People</span>
+    </div>
+  </main>
+</div>
+
+<footer>
+  <div class="footer-row">
+    <span class="label">© 2026 Halcyon Wellness</span>
+    <span class="label">hello@byhalcyon.com</span>
+  </div>
+  <p class="disclaimer">Halcyon is a pre-brand, pre-revenue company.</p>
+</footer>
+
+<script async type='text/javascript' src='https://static.klaviyo.com/onsite/js/UV6Fd7/klaviyo.js?company_id=UV6Fd7'></script>
+<script type="text/javascript">
+//Initialize Klaviyo object on page load
+!function(){if(!window.klaviyo){window._klOnsite=window._klOnsite||[];try{window.klaviyo=new Proxy({},{get:function(n,i){return"push"===i?function(){var n;(n=window._klOnsite).push.apply(n,arguments)}:function(){for(var n=arguments.length,o=new Array(n),w=0;w<n;w++)o[w]=arguments[w];var t="function"==typeof o[o.length-1]?o.pop():void 0,e=new Promise((function(n){window._klOnsite.push([i].concat(o,[function(i){t&&t(i),n(i)}]))}));return e}}})}catch(n){window.klaviyo=window.klaviyo||[],window.klaviyo.push=function(){var n;(n=window._klOnsite).push.apply(n,arguments)}}}}(); </script>
+</body>
+</html>
