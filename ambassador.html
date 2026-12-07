@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Ambassador Program — Halcyon</title>
-<meta name="description" content="The Halcyon Ambassador Program is coming soon. Applications open shortly." />
+<title>Undrunk Ambassador Program — Halcyon</title>
+<meta name="description" content="Apply to the Undrunk Ambassador Program. Early access, affiliate commission, Halcyon gear, and equity for top performers." />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,30 +18,40 @@
     --ink: #14203f;
     --muted: #6b7290;
     --line: rgba(20,32,63,0.12);
+    --error: #b3261e;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; }
   body {
     font-family: 'Inter', -apple-system, sans-serif;
     background: var(--cream);
     color: var(--ink);
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
   }
   a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
   .display {
     font-family: 'Crimson Text', Georgia, serif;
     font-weight: 400;
     letter-spacing: -0.01em;
   }
+  .display em { font-style: italic; }
   .label {
     font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.18em;
     text-transform: uppercase;
+  }
+  .section-label { color: var(--blue); margin-bottom: 1rem; display: block; }
+  .wrap { max-width: 1200px; margin: 0 auto; }
+  .body-serif {
+    font-family: 'Lora', Georgia, serif;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--muted);
   }
 
   /* ---------- NAV ---------- */
@@ -51,7 +61,11 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 2rem 3rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 0;
   }
   nav .brand {
     font-family: 'Crimson Text', serif;
@@ -61,12 +75,9 @@
     letter-spacing: -0.01em;
     text-decoration: none;
   }
-  nav .brand sup {
-    font-size: 0.7rem;
-    font-weight: 600;
-    margin-left: 0.15rem;
-  }
-  nav .nav-link {
+  nav .brand sup { font-size: 0.7rem; font-weight: 600; margin-left: 0.15rem; }
+  .nav-links { display: flex; gap: 1.75rem; flex-wrap: wrap; }
+  .nav-link {
     text-decoration: none;
     font-size: 0.75rem;
     font-weight: 600;
@@ -75,90 +86,62 @@
     color: rgba(255,255,255,0.7);
     transition: color 0.2s ease;
   }
-  nav .nav-link:hover { color: var(--white); }
+  .nav-link:hover, .nav-link.strong { color: var(--white); }
 
   /* ---------- HERO ---------- */
   .hero {
     position: relative;
-    z-index: 1;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
     background: linear-gradient(135deg, #163e9e 0%, #2f5fe0 55%, #3f6ff0 100%);
     color: var(--white);
-    padding: 0 3rem 5rem;
+    padding: 0 3rem 6rem;
     overflow: hidden;
   }
-  .hero-bg-lines {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-  }
-  .hero-content {
-    position: relative;
-    z-index: 2;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding-top: 3rem;
-  }
+  .hero-bg-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .hero-content { position: relative; z-index: 2; padding-top: 3rem; }
   .eyebrow {
-    align-self: flex-start;
     display: inline-block;
     font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: var(--white);
     background: rgba(255,255,255,0.12);
     border: 1px solid rgba(255,255,255,0.3);
     border-radius: 999px;
     padding: 0.45rem 1rem;
     margin-bottom: 2.5rem;
-    opacity: 0;
-    animation: fadeUp 0.7s ease-out 0.1s forwards;
   }
   .hero h1 {
     font-size: clamp(2.75rem, 6.5vw, 5.5rem);
     line-height: 1.05;
-    max-width: 900px;
+    max-width: 950px;
     margin-bottom: 1.75rem;
-    opacity: 0;
-    animation: fadeUp 0.8s ease-out 0.3s forwards;
   }
-  .hero h1 em {
-    font-style: italic;
-    font-weight: 400;
-    color: rgba(255,255,255,0.8);
-  }
+  .hero h1 em { display: block; color: rgba(255,255,255,0.8); }
   .hero-sub {
     font-family: 'Lora', Georgia, serif;
     font-size: 1.1875rem;
     font-weight: 300;
-    max-width: 560px;
+    max-width: 600px;
     color: rgba(255,255,255,0.85);
     line-height: 1.65;
     margin-bottom: 2.5rem;
-    opacity: 0;
-    animation: fadeUp 0.8s ease-out 0.5s forwards;
   }
-  .cta-row {
-    display: flex;
-    align-items: center;
-    gap: 1.75rem;
-    flex-wrap: wrap;
-    opacity: 0;
-    animation: fadeUp 0.8s ease-out 0.65s forwards;
+  .cta-row { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+  .cta-note { font-size: 0.875rem; color: rgba(255,255,255,0.7); }
+  @media (prefers-reduced-motion: no-preference) {
+    .eyebrow, .hero h1, .hero-sub, .cta-row { animation: fadeUp 0.8s ease-out both; }
+    .hero h1 { animation-delay: 0.1s; }
+    .hero-sub { animation-delay: 0.2s; }
+    .cta-row { animation-delay: 0.3s; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
   }
+
+  /* ---------- BUTTONS ---------- */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     white-space: nowrap;
-    gap: 0.6rem;
     padding: 1rem 2.25rem;
     text-decoration: none;
     font-family: 'Crimson Text', serif;
@@ -169,70 +152,198 @@
     cursor: pointer;
     transition: all 0.25s ease;
   }
-  .btn-primary {
+  .btn-light { background: var(--white); color: var(--blue-deep); border-color: var(--white); }
+  .btn-light:hover { background: transparent; color: var(--white); }
+  .btn-primary { background: var(--blue-deep); color: var(--white); border-color: var(--blue-deep); }
+  .btn-primary:hover:not(:disabled) { background: var(--blue); border-color: var(--blue); }
+  .btn-ghost { background: transparent; color: var(--blue-deep); border-color: var(--line); }
+  .btn-ghost:hover { border-color: var(--blue-deep); }
+  .btn:disabled { opacity: 0.6; cursor: progress; }
+
+  /* ---------- SECTIONS ---------- */
+  section.block { padding: 6rem 3rem; }
+  h2.display {
+    font-size: clamp(2.25rem, 4.4vw, 3.75rem);
+    line-height: 1.08;
+    color: var(--ink);
+    margin-bottom: 1.25rem;
+  }
+  h2.display em { color: var(--blue); }
+  h3 {
+    font-family: 'Crimson Text', serif;
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+
+  /* Offer */
+  .card {
     background: var(--white);
-    color: var(--blue-deep);
-    border-color: var(--white);
+    border-radius: 32px;
+    padding: 4rem;
+    box-shadow: 0 30px 60px -40px rgba(20,32,63,0.25);
   }
-  .btn-primary:hover {
-    background: transparent;
-    color: var(--white);
-    border-color: var(--white);
+  .offer {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2.5rem;
+    margin-top: 3rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--line);
   }
-  .text-link {
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    text-decoration: none;
-    color: rgba(255,255,255,0.7);
-    transition: color 0.2s ease;
+  .offer .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 2.25rem; height: 2.25rem; border-radius: 50%;
+    background: rgba(47,95,224,0.08); border: 1px solid rgba(47,95,224,0.35);
+    color: var(--blue-deep); font-family: 'Crimson Text', serif; font-weight: 700;
+    margin-bottom: 1.25rem;
   }
-  .text-link:hover { color: var(--white); }
-  .hero-meta {
-    display: flex;
-    align-items: center;
-    max-width: 900px;
-    margin-top: 4rem;
-    padding-top: 1.75rem;
-    border-top: 1px solid rgba(255,255,255,0.18);
-    opacity: 0;
-    animation: fadeUp 0.8s ease-out 0.85s forwards;
-  }
-  .hero-meta .label { color: rgba(255,255,255,0.55); }
+  .offer .tag { display: block; color: var(--muted); margin-bottom: 0.5rem; }
+  .offer p { font-size: 0.9375rem; }
+  .offer li.hl h3 { color: var(--blue); }
+  .fine { font-size: 0.8125rem; color: var(--muted); margin-top: 2.5rem; }
 
-  /* ---------- FOOTER ---------- */
-  footer {
-    position: relative;
-    z-index: 2;
+  /* Who */
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 5rem;
+    align-items: start;
+  }
+  .who-list { list-style: none; }
+  .who-list li {
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 1fr);
+    gap: 1.5rem;
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--line);
+    font-family: 'Lora', Georgia, serif;
+    font-size: 1.0625rem;
+  }
+  .who-list li:last-child { border-bottom: 1px solid var(--line); }
+  .who-list .label { color: var(--blue); padding-top: 0.3rem; }
+
+  /* Application */
+  .apply-card { max-width: 880px; margin: 0 auto; }
+  .apply-head { margin-bottom: 2.5rem; }
+  .progress {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+  .progress div { display: grid; gap: 0.5rem; color: var(--muted); }
+  .progress div::before { content: ""; height: 4px; border-radius: 4px; background: var(--line); }
+  .progress div.done, .progress div.on { color: var(--blue-deep); }
+  .progress div.done::before, .progress div.on::before { background: var(--blue); }
+  .step-label { font-size: 0.875rem; color: var(--muted); margin-bottom: 2rem; }
+  fieldset { border: 0; display: grid; gap: 1.5rem; min-width: 0; }
+  legend {
+    font-family: 'Crimson Text', serif; font-size: 1.875rem; font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+  .field { display: grid; gap: 0.5rem; min-width: 0; }
+  label { font-weight: 600; font-size: 0.9375rem; }
+  .opt { font-weight: 400; color: var(--muted); }
+  .hint { font-size: 0.875rem; color: var(--muted); }
+  input[type=text], input[type=email], select, textarea {
+    width: 100%;
+    font: 400 1rem/1.45 'Inter', sans-serif;
+    color: var(--ink);
     background: var(--cream);
-    padding: 2rem 3rem;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 0.85rem 1rem;
   }
-  .footer-row { display: flex; justify-content: space-between; align-items: center; }
-  footer .label { color: var(--muted); }
-  .disclaimer { margin-top: 0.75rem; font-size: 0.6875rem; color: var(--muted); opacity: 0.75; }
+  textarea { min-height: 8rem; resize: vertical; }
+  input:focus, select:focus, textarea:focus {
+    outline: none; border-color: var(--blue); background: var(--white);
+    box-shadow: 0 0 0 3px rgba(47,95,224,0.15);
+  }
+  .field.invalid input, .field.invalid select, .field.invalid textarea, .check.invalid input { border-color: var(--error); }
+  .err { font-size: 0.875rem; color: var(--error); }
+  .err:empty { display: none; }
+  .count { font-size: 0.8125rem; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+  .check { display: flex; gap: 0.75rem; align-items: flex-start; font-weight: 500; }
+  .check input { width: 1.2rem; height: 1.2rem; margin-top: 0.15rem; accent-color: var(--blue-deep); flex: none; }
+  .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .nav-row {
+    display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;
+    margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line);
+  }
+  .nav-row .spacer { flex: 1; }
+  .submit-error { margin-top: 1rem; }
 
-  /* ---------- ANIMATIONS ---------- */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(22px); }
-    to { opacity: 1; transform: translateY(0); }
+  .review div {
+    display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 1rem;
+    padding: 0.9rem 0; border-top: 1px solid var(--line);
   }
+  .review dt { color: var(--blue); padding-top: 0.2rem; }
+  .review dd { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .privacy-note { font-size: 0.8125rem; color: var(--muted); }
+
+  .done-panel { display: grid; gap: 1.25rem; }
+  .done-panel h3 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; line-height: 1.1; }
+
+  /* Steps */
+  .steps {
+    list-style: none; counter-reset: s;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem;
+    margin-top: 3rem;
+  }
+  .steps li { counter-increment: s; border-top: 1px solid var(--line); padding-top: 1.5rem; }
+  .steps li::before {
+    content: counter(s, decimal-leading-zero);
+    display: block; font-family: 'Crimson Text', serif; font-size: 2.5rem; font-weight: 700;
+    color: var(--blue); line-height: 1; margin-bottom: 1rem;
+  }
+  .steps p { font-size: 0.9375rem; }
+
+  /* FAQ */
+  details { border-top: 1px solid var(--line); }
+  details:last-of-type { border-bottom: 1px solid var(--line); }
+  summary {
+    cursor: pointer; list-style: none; padding: 1.25rem 0;
+    display: flex; justify-content: space-between; gap: 1rem;
+    font-family: 'Crimson Text', serif; font-size: 1.25rem; font-weight: 600;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--blue); font-size: 1.5rem; line-height: 1; }
+  details[open] summary::after { content: "–"; }
+  details p { padding-bottom: 1.25rem; max-width: 62ch; }
+
+  /* Footer */
+  footer { padding: 2rem 3rem; border-top: 1px solid var(--line); }
+  footer > * { max-width: 1200px; margin-left: auto; margin-right: auto; }
+  .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  footer .label { color: var(--muted); }
+  .disclaimer { margin-top: 0.75rem; font-size: 0.6875rem; color: var(--muted); opacity: 0.85; }
 
   /* ---------- RESPONSIVE ---------- */
-  @media (max-width: 768px) {
-    nav, .hero, footer { padding-left: 1.5rem; padding-right: 1.5rem; }
-    .footer-row { flex-wrap: wrap; gap: 1rem; }
+  @media (max-width: 960px) {
+    .offer { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .split { grid-template-columns: 1fr; gap: 2.5rem; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .eyebrow, .hero h1, .hero-sub, .cta-row, .hero-meta {
-      animation: none; opacity: 1; transform: none;
-    }
+  @media (max-width: 768px) {
+    .hero, section.block, footer { padding-left: 1rem; padding-right: 1rem; }
+    nav { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+    .nav-links { gap: 1rem; }
+    section.block { padding-top: 4rem; padding-bottom: 4rem; }
+    .card { padding: 2.25rem 1.25rem; border-radius: 24px; }
+    .row { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; gap: 1.5rem; }
+    .review div, .who-list li { grid-template-columns: 1fr; gap: 0.25rem; }
+  }
+  @media (max-width: 560px) {
+    .offer { grid-template-columns: 1fr; }
+    .nav-links .nav-link:not(.strong) { display: none; }
   }
 </style>
 </head>
 <body>
 
-<div class="hero">
+<header class="hero">
   <svg class="hero-bg-lines" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
     <path d="M -100 700 Q 300 500 700 620 T 1700 500" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
     <path d="M -100 760 Q 300 560 700 680 T 1700 560" stroke="rgba(255,255,255,0.09)" stroke-width="1.5"/>
@@ -240,38 +351,384 @@
     <path d="M 1080 -100 Q 1380 250 1230 500 T 1330 950" stroke="rgba(255,255,255,0.09)" stroke-width="1.2"/>
   </svg>
 
-  <nav>
+  <nav aria-label="Main">
     <a href="/" class="brand">halcyon<sup>®</sup></a>
-    <a href="mailto:hello@byhalcyon.com" class="nav-link">Get in Touch</a>
+    <div class="nav-links">
+      <a href="#offer" class="nav-link">What you get</a>
+      <a href="#who" class="nav-link">Who it's for</a>
+      <a href="#faq" class="nav-link">Questions</a>
+      <a href="#apply" class="nav-link strong">Apply</a>
+    </div>
   </nav>
 
-  <main class="hero-content">
-    <span class="eyebrow">Coming Soon</span>
-    <h1 class="display">The Halcyon <em>Ambassador</em> Program.</h1>
-    <p class="hero-sub">
-      We're looking for people who bring others together to help introduce Halcyon to their communities. Applications open soon.
-    </p>
-
-    <!-- AMBASSADOR APPLICATION: the application form goes here once it's ready. -->
-
+  <div class="hero-content wrap">
+    <span class="eyebrow">Undrunk Ambassador Program</span>
+    <h1 class="display">You already run the night. <em>Help shape the morning after.</em></h1>
+    <p class="hero-sub">Halcyon is building Undrunk, a product for social drinking. We're looking for people at the center of nights out to try it early, share it with their friends and regulars, and grow with the company.</p>
     <div class="cta-row">
-      <a href="mailto:hello@byhalcyon.com?subject=Halcyon%20Ambassador%20Program" class="btn btn-primary">Get in Touch</a>
-      <a href="/" class="text-link">Back to Home</a>
+      <a class="btn btn-light" href="#apply">Apply now</a>
+      <span class="cta-note">Takes about 5 minutes</span>
     </div>
+  </div>
+</header>
 
-    <div class="hero-meta">
-      <span class="label">Proven in People</span>
+<main>
+  <section id="offer" class="block">
+    <div class="wrap card">
+      <span class="label section-label">What you get</span>
+      <h2 class="display">Early access. <em>A real stake.</em></h2>
+      <ul class="offer">
+        <li><span class="num">01</span><span class="label tag">Product</span><h3>Samples to share</h3><p class="body-serif">Product to try yourself and test with friends before anyone else has it.</p></li>
+        <li><span class="num">02</span><span class="label tag">Earnings</span><h3>Affiliate commission</h3><p class="body-serif">Your own link and code. You earn on every sale that comes through them.</p></li>
+        <li><span class="num">03</span><span class="label tag">Swag</span><h3>Halcyon gear</h3><p class="body-serif">Things you'll actually use on a night out, made for ambassadors.</p></li>
+        <li class="hl"><span class="num">04</span><span class="label tag">Ownership</span><h3>Equity for top performers</h3><p class="body-serif">Our top ambassadors earn an equity stake in Halcyon.</p></li>
+      </ul>
+      <p class="fine">Commission rates, equity awards and eligibility are set out in the ambassador agreement. We share the full terms before you sign.</p>
     </div>
-  </main>
-</div>
+  </section>
+
+  <section id="who" class="block" style="padding-top:0">
+    <div class="wrap split">
+      <div>
+        <span class="label section-label">Who it's for</span>
+        <h2 class="display">Hosts, <em>not salespeople.</em></h2>
+        <p class="body-serif">You don't need a following. You need people who trust your recommendation when the night is winding down.</p>
+      </div>
+      <ul class="who-list">
+        <li><span class="label">Industry</span><span>Bartenders, servers, beverage directors, chefs and venue managers</span></li>
+        <li><span class="label">Hosts</span><span>People who organize dinners, gatherings and nights out for their circle</span></li>
+        <li><span class="label">Builders</span><span>Anyone who wants a hand in shaping an early-stage brand</span></li>
+        <li><span class="label">Age</span><span>21 or older</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="apply" class="block" style="padding-top:0">
+    <div class="card apply-card">
+      <div class="apply-head">
+        <span class="label section-label">Apply</span>
+        <h2 class="display">Tell us who you are.</h2>
+        <p class="body-serif">Tell us who you are and why you'd be great at this. If it's a good fit, we'll get back to you about an ambassador position.</p>
+      </div>
+
+      <form id="app" novalidate>
+        <div class="progress label" aria-hidden="true">
+          <div data-p="1">About you</div>
+          <div data-p="2">Why you</div>
+          <div data-p="3">Review</div>
+        </div>
+        <p class="step-label" id="stepLabel" aria-live="polite">Step 1 of 3</p>
+
+        <div class="hp" aria-hidden="true">
+          <label for="f-website">Website</label>
+          <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <fieldset data-step="1">
+          <legend>About you</legend>
+          <div class="row">
+            <div class="field">
+              <label for="f-name">Full name</label>
+              <input type="text" id="f-name" name="name" autocomplete="name" maxlength="200" required>
+              <span class="err" id="e-name"></span>
+            </div>
+            <div class="field">
+              <label for="f-email">Email address</label>
+              <input type="email" id="f-email" name="email" autocomplete="email" maxlength="254" required>
+              <span class="err" id="e-email"></span>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="f-employer">Where you work</label>
+              <input type="text" id="f-employer" name="employer" autocomplete="organization" maxlength="200" placeholder="Venue, company or school" required>
+              <span class="err" id="e-employer"></span>
+            </div>
+            <div class="field">
+              <label for="f-years">Time in the industry</label>
+              <select id="f-years" name="years" required>
+                <option value="">Choose one</option>
+                <option>Less than 1 year</option>
+                <option>1–2 years</option>
+                <option>3–5 years</option>
+                <option>6–10 years</option>
+                <option>More than 10 years</option>
+                <option>I'm not in the industry</option>
+              </select>
+              <span class="err" id="e-years"></span>
+            </div>
+          </div>
+          <div>
+            <label class="check" for="f-age"><input type="checkbox" id="f-age" name="age21" value="yes" required> I'm 21 or older.</label>
+            <span class="err" id="e-age"></span>
+          </div>
+        </fieldset>
+
+        <fieldset data-step="2" hidden>
+          <legend>Why you</legend>
+          <div class="field">
+            <label for="f-why">Why do you want to be a Halcyon ambassador?</label>
+            <span class="hint">A few sentences is plenty.</span>
+            <textarea id="f-why" name="why" maxlength="1200" required></textarea>
+            <div class="count" id="c-why">0 / 1200</div>
+            <span class="err" id="e-why"></span>
+          </div>
+          <div class="field">
+            <label for="f-special">What makes you a special bartender?</label>
+            <span class="hint">100–200 words is plenty.</span>
+            <textarea id="f-special" name="special" maxlength="2000" required></textarea>
+            <div class="count" id="c-special">0 / 200 words</div>
+            <span class="err" id="e-special"></span>
+          </div>
+          <div class="field">
+            <label for="f-moment">Name one event or moment you helped create that helps the team understand you as a host.</label>
+            <span class="hint">100–200 words is plenty.</span>
+            <textarea id="f-moment" name="moment" maxlength="2000" required></textarea>
+            <div class="count" id="c-moment">0 / 200 words</div>
+            <span class="err" id="e-moment"></span>
+          </div>
+          <div class="field">
+            <label for="f-edge">Any unfair advantages? <span class="opt">(optional)</span></label>
+            <span class="hint">The regulars who ask what you're drinking, the group chat you run, the event you host every month. Whatever gives you reach.</span>
+            <textarea id="f-edge" name="edge" maxlength="1200"></textarea>
+            <div class="count" id="c-edge">0 / 1200</div>
+          </div>
+          <div class="field">
+            <label for="f-questions">Any questions for us? <span class="opt">(optional)</span></label>
+            <textarea id="f-questions" name="questions" maxlength="800" style="min-height:6rem"></textarea>
+          </div>
+        </fieldset>
+
+        <fieldset data-step="3" hidden>
+          <legend>Review your application</legend>
+          <dl class="review" id="review"></dl>
+          <p class="privacy-note">We use your answers only to review your application and contact you about the program. If it's a good fit, we'll get back to you by email.</p>
+        </fieldset>
+
+        <div class="nav-row" id="navRow">
+          <button type="button" class="btn btn-ghost" id="back" hidden>Back</button>
+          <span class="spacer"></span>
+          <button type="button" class="btn btn-primary" id="next">Continue</button>
+          <button type="submit" class="btn btn-primary" id="submit" hidden>Submit application</button>
+        </div>
+        <p class="err submit-error" id="e-submit" role="alert"></p>
+
+        <div class="done-panel" id="done" hidden tabindex="-1">
+          <span class="label section-label">Application received</span>
+          <h3 class="display">Thanks, <span id="doneName"></span>.</h3>
+          <p class="body-serif">We read every application. If it's a good fit, we'll get back to you about an ambassador position. Selected ambassadors receive samples to share with friends, an affiliate link with commission on every sale, Halcyon swag, and top performers earn equity in the company.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <span class="label section-label">What happens next</span>
+      <h2 class="display">After you apply</h2>
+      <ol class="steps">
+        <li><h3>We review</h3><p class="body-serif">We read every application and look for people who bring others together.</p></li>
+        <li><h3>We reach out</h3><p class="body-serif">If it's a good fit, we email you about an ambassador position and the full terms.</p></li>
+        <li><h3>You get started</h3><p class="body-serif">Samples, your personal link, swag, and a short guide on how to talk about the product.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="faq" class="block" style="padding-top:0">
+    <div class="wrap split">
+      <div>
+        <span class="label section-label">Questions</span>
+        <h2 class="display">Good to know</h2>
+      </div>
+      <div>
+        <details>
+          <summary>How much time does it take?</summary>
+          <p class="body-serif">As much as you already spend with friends and guests. There are no posting quotas. Halcyon handles checkout, shipping and payouts.</p>
+        </details>
+        <details>
+          <summary>How does the commission work?</summary>
+          <p class="body-serif">Every ambassador gets a personal link and code. Sales that come through them earn you a commission, paid out regularly. The exact rate is in your agreement.</p>
+        </details>
+        <details>
+          <summary>How does the equity work?</summary>
+          <p class="body-serif">Top-performing ambassadors earn an equity stake in Halcyon. How it's measured and awarded is spelled out in the program terms before you sign.</p>
+        </details>
+        <details>
+          <summary>Do I need to be on social media?</summary>
+          <p class="body-serif">No. Most of this happens in person, at dinners, bars and gatherings people already chose to be at.</p>
+        </details>
+        <details>
+          <summary>Are there any rules?</summary>
+          <p class="body-serif">Use the approved product description, disclose that you're a paid ambassador, and never suggest how much anyone should drink. No mass messaging and no second pitch after a no.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
 
 <footer>
   <div class="footer-row">
-    <span class="label">© 2026 Halcyon Wellness</span>
+    <span class="label">© 2026 Halcyon Wellness · Undrunk Ambassador Program</span>
     <span class="label">hello@byhalcyon.com</span>
   </div>
-  <p class="disclaimer">Halcyon is a pre-brand, pre-revenue company.</p>
+  <p class="disclaimer">21+ only. Program terms are set out in the ambassador agreement. Halcyon is a pre-brand, pre-revenue company.</p>
 </footer>
+
+<script>
+(function () {
+  // Google Apps Script web app that writes each application to the tracking sheet.
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxzABhux5kQkTYOPZSfLLIymlmJ6Wf_gTDJKlljarMxayC3IBGF7NWRfu0q0FL7D5Fn/exec';
+
+  var form = document.getElementById('app');
+  var steps = Array.prototype.slice.call(form.querySelectorAll('fieldset[data-step]'));
+  var bars = form.querySelectorAll('.progress div');
+  var back = document.getElementById('back'), next = document.getElementById('next'), submit = document.getElementById('submit');
+  var navRow = document.getElementById('navRow'), done = document.getElementById('done');
+  var stepLabel = document.getElementById('stepLabel');
+  var KEY = 'halcyon-ambassador-draft';
+  var cur = 1;
+  var F = function (id) { return document.getElementById(id); };
+  var fields = ['f-name','f-email','f-employer','f-years','f-why','f-special','f-moment','f-edge','f-questions'];
+  function words(id) { var t = F(id).value.trim(); return t ? t.split(/\s+/).length : 0; }
+
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (saved) {
+      fields.forEach(function (id) { if (saved[id] != null) F(id).value = saved[id]; });
+      F('f-age').checked = !!saved['f-age'];
+    }
+  } catch (e) {}
+
+  function persist() {
+    try {
+      var d = {}; fields.forEach(function (id) { d[id] = F(id).value; }); d['f-age'] = F('f-age').checked;
+      localStorage.setItem(KEY, JSON.stringify(d));
+    } catch (e) {}
+  }
+  form.addEventListener('input', function (e) {
+    persist(); counts();
+    var f = e.target.closest('.field'); if (f) f.classList.remove('invalid');
+  });
+  form.addEventListener('change', persist);
+
+  function counts() {
+    [['f-why','c-why'],['f-edge','c-edge']].forEach(function (p) { F(p[1]).textContent = F(p[0]).value.length + ' / ' + F(p[0]).maxLength; });
+    [['f-special','c-special'],['f-moment','c-moment']].forEach(function (p) { F(p[1]).textContent = words(p[0]) + ' / 200 words'; });
+  }
+  counts();
+
+  function setErr(id, errId, msg) {
+    F(errId).textContent = msg || '';
+    var f = F(id).closest('.field') || F(id).closest('.check');
+    if (f) f.classList.toggle('invalid', !!msg);
+    F(id).setAttribute('aria-invalid', msg ? 'true' : 'false');
+    F(id).setAttribute('aria-describedby', errId);
+    return !msg;
+  }
+  function validate(step) {
+    var ok = true, first = null;
+    function chk(id, errId, msg) { var good = setErr(id, errId, msg); if (!good && !first) first = F(id); ok = ok && good; }
+    if (step === 1) {
+      chk('f-name', 'e-name', F('f-name').value.trim() ? '' : 'Enter your name.');
+      var em = F('f-email').value.trim();
+      chk('f-email', 'e-email', !em ? 'Enter your email address.' : (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em) ? '' : 'Enter an email like name@example.com.'));
+      chk('f-employer', 'e-employer', F('f-employer').value.trim() ? '' : 'Tell us where you work.');
+      chk('f-years', 'e-years', F('f-years').value ? '' : 'Choose how long you’ve been in the industry.');
+      chk('f-age', 'e-age', F('f-age').checked ? '' : 'The program is open to people 21 and older.');
+    }
+    if (step === 2) {
+      chk('f-why', 'e-why', F('f-why').value.trim().length >= 20 ? '' : 'Tell us a little more, at least a sentence.');
+      [['f-special','e-special'],['f-moment','e-moment']].forEach(function (p) {
+        var w = words(p[0]);
+        chk(p[0], p[1], w === 0 ? 'Answer this one in a few sentences.' : (w > 200 ? 'Keep this to 200 words or fewer. You have ' + w + '.' : ''));
+      });
+    }
+    if (first) first.focus();
+    return ok;
+  }
+
+  function answers() {
+    return [
+      ['Name', F('f-name').value.trim()],
+      ['Email', F('f-email').value.trim()],
+      ['Where you work', F('f-employer').value.trim()],
+      ['Time in the industry', F('f-years').value],
+      ['Why ambassador', F('f-why').value.trim()],
+      ['What makes you a special bartender', F('f-special').value.trim()],
+      ['An event or moment you created', F('f-moment').value.trim()],
+      ['Unfair advantages', F('f-edge').value.trim() || '—'],
+      ['Questions', F('f-questions').value.trim() || '—']
+    ];
+  }
+  function renderReview() {
+    var dl = F('review'); dl.textContent = '';
+    answers().forEach(function (a) {
+      var row = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+      dt.className = 'label'; dt.textContent = a[0]; dd.textContent = a[1];
+      row.appendChild(dt); row.appendChild(dd); dl.appendChild(row);
+    });
+  }
+
+  function show(n) {
+    cur = n;
+    steps.forEach(function (s) { s.hidden = +s.dataset.step !== n; });
+    bars.forEach(function (b) { var p = +b.dataset.p; b.className = p < n ? 'done' : (p === n ? 'on' : ''); });
+    back.hidden = n === 1; next.hidden = n === 3; submit.hidden = n !== 3;
+    stepLabel.textContent = 'Step ' + n + ' of 3';
+    F('e-submit').textContent = '';
+    if (n === 3) renderReview();
+  }
+  next.addEventListener('click', function () {
+    if (!validate(cur)) return;
+    show(cur + 1);
+    form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  back.addEventListener('click', function () { show(cur - 1); });
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    if (cur !== 3) { next.click(); return; }
+    if (!validate(1)) { show(1); return; }
+    if (!validate(2)) { show(2); return; }
+
+    var errEl = F('e-submit');
+    var fallback = 'Something went wrong sending your application. Please try again, or email hello@byhalcyon.com.';
+    if (!ENDPOINT) { errEl.textContent = fallback; return; }
+
+    var data = new URLSearchParams(new FormData(form));
+    data.set('source', (location.search || '') + (document.referrer ? ' ref:' + document.referrer : ''));
+
+    submit.disabled = true; back.disabled = true;
+    submit.textContent = 'Sending…';
+    errEl.textContent = '';
+    var controller = new AbortController();
+    var timer = setTimeout(function () { controller.abort(); }, 20000);
+    try {
+      var res = await fetch(ENDPOINT, { method: 'POST', body: data, signal: controller.signal });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      var out = await res.json();
+      if (!out || out.ok !== true) throw new Error('Rejected');
+
+      F('doneName').textContent = F('f-name').value.trim().split(/\s+/)[0] || 'friend';
+      try { localStorage.removeItem(KEY); } catch (x) {}
+      steps.forEach(function (s) { s.hidden = true; });
+      navRow.hidden = true; stepLabel.hidden = true;
+      form.querySelector('.progress').hidden = true;
+      done.hidden = false;
+      done.focus();
+      done.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (err) {
+      errEl.textContent = fallback;
+    } finally {
+      clearTimeout(timer);
+      submit.disabled = false; back.disabled = false;
+      submit.textContent = 'Submit application';
+    }
+  });
+
+  show(1);
+})();
+</script>
 
 <script async type='text/javascript' src='https://static.klaviyo.com/onsite/js/UV6Fd7/klaviyo.js?company_id=UV6Fd7'></script>
 <script type="text/javascript">
